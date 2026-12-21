@@ -16,15 +16,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download mihomo latest
+      - name: Download mihomo
         run: |
-          curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
-            | grep browser_download_url \
-            | grep 'mihomo-linux-amd64-compatible-' \
-            | grep '\.gz"' \
-            | head -n 1 \
-            | cut -d '"' -f 4 \
-            | xargs curl -L -o mihomo.gz
+          URL=$(curl -sL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | grep -o 'https://[^"]*mihomo-linux-amd64-compatible-v[0-9.]*\.gz' | head -n 1)
+          echo "Download URL: $URL"
+          curl -L -o mihomo.gz "$URL"
           gunzip mihomo.gz
           chmod +x mihomo
 
@@ -34,7 +30,6 @@ jobs:
           if [ -f source/bili-core.list ]; then
             ./mihomo convert-ruleset domain text source/bili-core.list ruleset/bili-core.mrs
           fi
-
 
       - name: Commit generated mrs
         run: |
