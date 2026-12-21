@@ -30,6 +30,9 @@ jobs:
           if [ -f source/bili-core.list ]; then
             ./mihomo convert-ruleset domain text source/bili-core.list ruleset/bili-core.mrs
           fi
+          if [ -f source/stripchat-local.list ]; then
+            ./mihomo convert-ruleset domain text source/stripchat-local.list ruleset/stripchat-local.mrs
+          fi
 
       - name: Commit generated mrs
         run: |
