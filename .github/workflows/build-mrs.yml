@@ -32,7 +32,7 @@ jobs:
             ./mihomo convert-ruleset domain text source/stripchat-local.list ruleset/stripchat-local.mrs
           fi
           if [ -f source/douyin-core.list ]; then
-            ./mihomo convert-ruleset domain text source/bili-core.list ruleset/douyin-core.mrs
+            ./mihomo convert-ruleset domain text source/douyin-core.list ruleset/douyin-core.mrs
           fi
 
       - name: Commit generated mrs
