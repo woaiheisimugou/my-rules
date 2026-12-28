@@ -1,0 +1,33 @@
+name: Build mp3
+on:
+  push:
+    paths:
+      - 'audio/source/**'
+  workflow_dispatch:
+
+jobs:
+  superstar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: fenshen
+        uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Convert audio to mp3
+        run: |
+          mkdir -p audio/output
+          for f in audio/source/*
+          do
+            ffmpeg -y -i "$f" -b:a 192k "audio/output/$(basename "${f%.*}").mp3"
+          done
+      - name: Commit generated mp3
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add audio/output/*.mp3
+          git diff --cached --quiet || git commit -m "auto build mp3"
+          git push
