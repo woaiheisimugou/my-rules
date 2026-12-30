@@ -35,6 +35,10 @@ jobs:
             ./mihomo convert-ruleset domain text source/douyin-core.list ruleset/douyin-core.mrs
           fi
 
+          if [ -f source/googlecdn.list ]; then
+            ./mihomo convert-ruleset domain text source/googlecdn.list ruleset/googlecdn.mrs
+          fi
+          
       - name: Commit generated mrs
         run: |
           git config user.name "github-actions"
