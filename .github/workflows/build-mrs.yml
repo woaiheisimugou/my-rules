@@ -28,8 +28,8 @@ jobs:
           if [ -f source/bili-core.list ]; then
             ./mihomo convert-ruleset domain text source/bili-core.list ruleset/bili-core.mrs
           fi
-          if [ -f source/stripchat-local.list ]; then
-            ./mihomo convert-ruleset domain text source/stripchat-local.list ruleset/stripchat-local.mrs
+          if [ -f source/superboy.list ]; then
+            ./mihomo convert-ruleset domain text source/superboy.list ruleset/superboy.mrs
           fi
           if [ -f source/douyin-core.list ]; then
             ./mihomo convert-ruleset domain text source/douyin-core.list ruleset/douyin-core.mrs
