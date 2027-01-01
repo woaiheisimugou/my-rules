@@ -41,6 +41,9 @@ jobs:
           if [ -f source/stripchat.list ]; then
             ./mihomo convert-ruleset domain text source/stripchat.list ruleset/stripchat.mrs
           fi
+          if [ -f source/personal-cdn.list ]; then
+            ./mihomo convert-ruleset domain text source/personal-cdn.list ruleset/personal-cdn.mrs
+          fi
           
       - name: Commit generated mrs
         run: |
